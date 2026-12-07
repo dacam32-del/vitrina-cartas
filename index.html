@@ -58,8 +58,8 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:
       <button type="button" class="btn-c" id="btnClr" onclick="limpiar()" title="Limpiar búsqueda">✕</button>
       <button type="submit" class="btn-s">Buscar</button>
     </form>
-    <select id="fBrand" class="flt" title="Filtrar por marca de fabricante">
-      <option value="all">🏷️ Todas las marcas</option>
+    <select id="fBrand" class="flt" title="Filtrar por editorial / juego">
+      <option value="all">🏷️ Todas las editoriales</option>
       <option value="hot_wheels">🔥 Hot Wheels</option>
       <option value="matchbox">🟧 Matchbox / Lesney</option>
       <option value="maisto">🏁 Maisto</option>
@@ -79,8 +79,8 @@ main{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:
       <option value="2010s">Años 2010 (2010–2019)</option>
       <option value="2020s">Años 2020+ (2020–presente)</option>
     </select>
-    <select id="fScale" class="flt" title="Filtrar por escala">
-      <option value="all">📏 Todas las escalas</option>
+    <select id="fScale" class="flt" title="Filtrar por tipo / rareza">
+      <option value="all">📏 Todos los tipos</option>
       <option value="1:64">Escala 1:64</option>
       <option value="1:43">Escala 1:43</option>
       <option value="1:24">Escala 1:24</option>
@@ -166,9 +166,9 @@ function r(){
   document.getElementById('nModelos').textContent=D.length;
   document.getElementById('nUnidades').textContent=D.reduce((s,p)=>s+(+p.stock||1),0);
   const shownUnits=L.reduce((s,p)=>s+(+p.stock||1),0);
-  document.getElementById('cnt').textContent=D.length?`Mostrando ${L.length} modelo(s) (${shownUnits} unidades)`:'🏁 Vitrina lista para recibir los primeros autos de la colección — Hot Wheels · Matchbox · Maisto · Tomica · Mattel · Tonka';
+  document.getElementById('cnt').textContent=D.length?`Mostrando ${L.length} carta(s) (${shownUnits} unidades)`:'🃏 Vitrina lista para recibir las primeras cartas de la colección. Mitos y Leyendas · SALO';
   if(!D.length){
-    document.getElementById('g').innerHTML='<div class="empty-box"><h3>🏁 Vitrina lista para recibir los primeros autos de la colección — Hot Wheels · Matchbox · Maisto · Tomica · Mattel · Tonka</h3></div>';
+    document.getElementById('g').innerHTML='<div class="empty-box"><h3>🃏 Vitrina lista para recibir las primeras cartas de la colección. Mitos y Leyendas · SALO</h3></div>';
     return;
   }
   document.getElementById('g').innerHTML=L.map(p=>`<div class="c" onclick="ver('${p.id}')"><div class="ph">${p.imgs[0]?`<img loading="lazy" src="${p.imgs[0]}" alt="${e(p.modelo)}">`:''}<span class="tag">${e(p.id)}${(p.stock||1)>1?" · x"+p.stock:""}</span><span class="yr-tag">${e(p.anio||p.ymin)}</span><span class="br-tag">${e(p.marca_fabricante)}</span>${p.escala?`<span class="sc-tag">${e(p.escala)}</span>`:''}</div><div class="bd"><h3>${e(p.modelo)}</h3><p>${e(p.serie)}</p><p>🏭 ${e(p.fabricacion)} · ${e(p.marca_auto||'Diecast')}</p><p>⭐ ${e(p.estado)}</p><p class="v">💵 $${e(p.valor_clp)} CLP <span style="font-weight:400;color:var(--mut);font-size:.8rem">(Chile: $${e(p.venta_chile_clp)})</span></p></div></div>`).join('')||'<div class="empty-box"><h3>Sin resultados para ese filtro</h3><p>Prueba cambiando la marca, época, escala o término de búsqueda.</p></div>';
