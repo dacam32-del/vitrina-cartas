@@ -1,0 +1,234 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vitrina de Cartas · Colección TCG</title>
+<style>
+:root{--bg:#0d1117;--card:#161c26;--card2:#1e2634;--accent:#f59e0b;--red:#ef4444;--txt:#f1f5f9;--mut:#94a3b8;--brd:#2a3446}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:radial-gradient(circle at top,#1e293b,var(--bg) 62%);color:var(--txt);min-height:100vh}
+header{text-align:center;padding:38px 16px 20px;border-bottom:1px solid #1f2937;background:linear-gradient(180deg,#111827cc,transparent)}
+h1{margin:0;font-family:Georgia,serif;font-size:clamp(1.9rem,5.5vw,3.1rem);color:var(--accent);letter-spacing:1.5px;text-shadow:0 2px 14px #0009}
+.sub{color:var(--mut);margin-top:8px;font-size:.98rem}
+.brands-ribbon{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px auto 0;max-width:900px}
+.b-pill{background:#1e2634;border:1px solid var(--brd);color:#cbd5e1;font-size:.78rem;padding:4px 11px;border-radius:20px;letter-spacing:.4px}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:20px 0}
+.stat{background:var(--card);border:1px solid var(--brd);border-radius:14px;padding:12px 22px;min-width:140px;box-shadow:0 6px 18px #0005}
+.stat b{display:block;font-size:1.45rem;color:var(--accent)}
+.controls{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;padding:0 12px}
+.search-wrap{display:flex;align-items:center;gap:6px;width:min(460px,94vw);background:#111620;border:2px solid #3b4963;border-radius:30px;padding:4px 6px 4px 16px}
+.search-wrap:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px #f59e0b33}
+#q{flex:1;min-width:0;border:0;background:transparent;color:#fff!important;-webkit-text-fill-color:#fff!important;caret-color:var(--accent);font-size:16px;padding:8px 0;outline:none}
+#q::placeholder{color:var(--mut);-webkit-text-fill-color:var(--mut)}
+.btn-s{background:var(--accent);color:#0d1117;border:0;border-radius:22px;padding:8px 14px;font-weight:700;font-size:.9rem;cursor:pointer}
+.btn-c{background:#2a3446;color:#fff;border:0;border-radius:50%;width:30px;height:30px;font-size:.9rem;cursor:pointer;display:none;align-items:center;justify-content:center}
+select.flt{padding:10px 14px;border-radius:24px;border:1px solid var(--brd);background:#111620;color:var(--txt);font-size:16px;cursor:pointer}
+select.flt:focus{outline:none;border-color:var(--accent)}
+.count-bar{margin-top:12px;color:var(--mut);font-size:.88rem}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:22px;padding:24px;max-width:1240px;margin:auto}
+.c{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--brd);border-radius:18px;overflow:hidden;cursor:pointer;transition:.22s;box-shadow:0 8px 24px #0006;display:flex;flex-direction:column}
+.c:hover{transform:translateY(-5px);border-color:var(--accent)}.c .ph{aspect-ratio:4/3;background:#090d14 center/cover;position:relative;overflow:hidden}
+.c .ph img{width:100%;height:100%;object-fit:cover}.tag{position:absolute;top:10px;left:10px;background:#000c;color:var(--accent);padding:3px 10px;border-radius:20px;font-size:.78rem;font-weight:600}
+.yr-tag{position:absolute;top:10px;right:10px;background:#000c;color:#fff;padding:3px 9px;border-radius:20px;font-size:.75rem}
+.br-tag{position:absolute;bottom:8px;left:10px;background:#f59e0b;color:#0b0f17;padding:2px 9px;border-radius:12px;font-size:.74rem;font-weight:700;text-transform:uppercase}
+.sc-tag{position:absolute;bottom:8px;right:10px;background:#000c;color:#e2e8f0;padding:2px 8px;border-radius:12px;font-size:.73rem}
+.c .bd{padding:14px;display:flex;flex-direction:column;flex:1}.c h3{margin:0 0 6px;font-size:1.05rem;line-height:1.3}.c p{margin:3px 0;color:var(--mut);font-size:.86rem}
+.v{color:var(--accent)!important;font-weight:600;margin-top:auto!important;padding-top:8px}
+.empty-box{grid-column:1/-1;text-align:center;background:var(--card);border:1px dashed var(--brd);border-radius:18px;padding:48px 20px;color:var(--mut)}
+.empty-box h3{color:var(--accent);margin:0 0 8px;font-size:1.3rem}
+#m{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+#m .box{background:var(--card);border:1px solid var(--accent);border-radius:18px;max-width:900px;width:100%;max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.05fr .95fr}
+#m img{width:100%;display:block;border-bottom:1px solid var(--brd)}#m .inf{padding:22px}#m h2{margin-top:0;color:var(--accent);font-family:Georgia,serif;font-size:1.4rem}
+#m dt{color:var(--mut);font-size:.76rem;text-transform:uppercase;margin-top:10px;letter-spacing:.5px}#m dd{margin:2px 0 0;font-size:.95rem}
+.x{float:right;background:none;border:0;color:var(--txt);font-size:1.7rem;cursor:pointer;line-height:1}
+@media(max-width:720px){#m .box{grid-template-columns:1fr}}footer{text-align:center;color:var(--mut);font-size:.8rem;padding:30px;border-top:1px solid #1f2937}
+</style></head><body>
+<header>
+  <h1>🃏 Vitrina de Cartas · Colección TCG</h1>
+  <div class="sub">Colección privada de cartas coleccionables TCG (Mitos y Leyendas · SALO · cartas chilenas)</div>
+  <div class="brands-ribbon">
+    <span class="b-pill">Mitos y Leyendas</span>
+    <span class="b-pill">SALO</span>
+    <span class="b-pill">TCG Chile</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b id="nModelos">0</b>cartas</div>
+    <div class="stat"><b id="nUnidades">0</b>unidades</div>
+    <div class="stat"><b>—</b>valor estimado (CLP)</div>
+  </div>
+  <div class="controls">
+    <form class="search-wrap" onsubmit="event.preventDefault();r();document.getElementById('q').blur();">
+      <input type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocorrect="off" spellcheck="false" id="q" placeholder="Buscar carta, juego, edición, ilustrador…">
+      <button type="button" class="btn-c" id="btnClr" onclick="limpiar()" title="Limpiar búsqueda">✕</button>
+      <button type="submit" class="btn-s">Buscar</button>
+    </form>
+    <select id="fBrand" class="flt" title="Filtrar por marca de fabricante">
+      <option value="all">🏷️ Todas las marcas</option>
+      <option value="hot_wheels">🔥 Hot Wheels</option>
+      <option value="matchbox">🟧 Matchbox / Lesney</option>
+      <option value="maisto">🏁 Maisto</option>
+      <option value="tomica">🇯🇵 Tomica</option>
+      <option value="zylmex">🇭🇰 Zylmex / Zee Toys</option>
+      <option value="mattel">⚙️ Mattel</option>
+      <option value="tonka">🚜 Tonka</option>
+      <option value="majorette">🇫🇷 Majorette</option>
+      <option value="other">✨ Otros</option>
+    </select>
+    <select id="fYear" class="flt" title="Filtrar por época / año">
+      <option value="all">📅 Todos los años</option>
+      <option value="1960s_70s">Vintage 60s–70s (Redlines / Lesney / Tonka clásicos)</option>
+      <option value="1980s">Años 80 (1980–1989)</option>
+      <option value="1990s">Años 90 (1990–1999)</option>
+      <option value="2000s">Años 2000 (2000–2009)</option>
+      <option value="2010s">Años 2010 (2010–2019)</option>
+      <option value="2020s">Años 2020+ (2020–presente)</option>
+    </select>
+    <select id="fScale" class="flt" title="Filtrar por escala">
+      <option value="all">📏 Todas las escalas</option>
+      <option value="1:64">Escala 1:64</option>
+      <option value="1:43">Escala 1:43</option>
+      <option value="1:24">Escala 1:24</option>
+      <option value="1:18">Escala 1:18</option>
+      <option value="tonka">Tonka / Gran escala</option>
+      <option value="other">Otras</option>
+    </select>
+    <select id="fPrice" class="flt" title="Filtrar por rango de valor">
+      <option value="all">💰 Todos los precios</option>
+      <option value="high">💎 Joyas / Alta gama ($15.000+ CLP)</option>
+      <option value="mid">⭐ Cotizados ($6.000 – $14.990 CLP)</option>
+      <option value="low">🚗 Clásicos / Mainline (hasta $5.990 CLP)</option>
+    </select>
+    <select id="fSort" class="flt" title="Ordenar catálogo">
+      <option value="price_desc" selected>⬆️ Precio: más caros primero</option>
+      <option value="price_asc">⬇️ Precio: más baratos primero</option>
+      <option value="year_asc">⏳ Año: más antiguos primero</option>
+      <option value="year_desc">🆕 Año: más recientes primero</option>
+      <option value="id_asc">🔢 Código: CARTA-001 al final</option>
+    </select>
+  </div>
+  <div class="count-bar" id="cnt"></div>
+</header>
+<main id="g"></main>
+<div id="m" onclick="if(event.target==this)cerrar()"><div class="box"><div id="mi"></div><div class="inf"><button class="x" onclick="cerrar()">×</button><div id="md"></div></div></div></div>
+<footer>Valores referenciales basados en supercartas.com y mercado chileno de cartas. Actualizado 2026-12-06.</footer>
+<script>
+const D=[];
+const e=s=>String(s??'—').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const norm=s=>String(s??'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const F=[
+  ['id','Código'],
+  ['marca_fabricante','Editorial / Fabricante'],
+  ['marca_auto','Juego'],
+  ['serie','Edición / Bloque'],
+  ['anio','Año / Época'],
+  ['escala','Tipo / Rareza'],
+  ['fabricacion','Ilustrador'],
+  ['color','Número / Variante (foil)'],
+  ['material','Material / Acabado'],
+  ['estado','Estado de conservación'],
+  ['autenticidad','Autenticidad / Marcas en base'],
+  ['valor_usd','Valor internacional (USD)'],
+  ['valor_clp','Valor estimado (CLP)'],
+  ['venta_chile_clp','Precio sugerido Chile (CLP)'],
+  ['precio_original','Precio original de época'],
+  ['stock','Stock (unidades)'],
+  ['notas','Notas de colección'],
+  ['fecha','Fecha de registro']
+];
+function limpiar(){
+  const qEl=document.getElementById('q');
+  qEl.value='';
+  r();
+  qEl.focus();
+}
+function r(){
+  const rawQ=document.getElementById('q').value||'';
+  document.getElementById('btnClr').style.display=rawQ.length?'inline-flex':'none';
+  const q=norm(rawQ.trim());
+  const fb=document.getElementById('fBrand').value;
+  const fy=document.getElementById('fYear').value;
+  const fsc=document.getElementById('fScale').value;
+  const fp=document.getElementById('fPrice').value;
+  const fs=document.getElementById('fSort').value;
+  let L=D.filter(p=>{
+    if(q && !norm(JSON.stringify(p)).includes(q)) return false;
+    if(fb!=='all' && p.bkey!==fb) return false;
+    if(fy!=='all' && p.era!==fy) return false;
+    if(fsc!=='all' && p.skey!==fsc) return false;
+    if(fp==='high' && p.pmax<15000) return false;
+    if(fp==='mid' && (p.pmax<6000 || p.pmax>=15000)) return false;
+    if(fp==='low' && p.pmax>=6000) return false;
+    return true;
+  });
+  L.sort((a,b)=>{
+    if(fs==='price_desc') return (b.pmax-a.pmax)||(b.pmin-a.pmin)||(b.cmax-a.cmax)||a.id.localeCompare(b.id);
+    if(fs==='price_asc') return (a.pmin-b.pmin)||(a.pmax-b.pmax)||(a.cmax-b.cmax)||a.id.localeCompare(b.id);
+    if(fs==='year_asc') return (a.ymin-b.ymin)||(a.ymax-b.ymax)||(b.pmax-a.pmax);
+    if(fs==='year_desc') return (b.ymax-a.ymax)||(b.ymin-a.ymin)||(b.pmax-a.pmax);
+    return a.id.localeCompare(b.id);
+  });
+  document.getElementById('nModelos').textContent=D.length;
+  document.getElementById('nUnidades').textContent=D.reduce((s,p)=>s+(+p.stock||1),0);
+  const shownUnits=L.reduce((s,p)=>s+(+p.stock||1),0);
+  document.getElementById('cnt').textContent=D.length?`Mostrando ${L.length} modelo(s) (${shownUnits} unidades)`:'🏁 Vitrina lista para recibir los primeros autos de la colección — Hot Wheels · Matchbox · Maisto · Tomica · Mattel · Tonka';
+  if(!D.length){
+    document.getElementById('g').innerHTML='<div class="empty-box"><h3>🏁 Vitrina lista para recibir los primeros autos de la colección — Hot Wheels · Matchbox · Maisto · Tomica · Mattel · Tonka</h3></div>';
+    return;
+  }
+  document.getElementById('g').innerHTML=L.map(p=>`<div class="c" onclick="ver('${p.id}')"><div class="ph">${p.imgs[0]?`<img loading="lazy" src="${p.imgs[0]}" alt="${e(p.modelo)}">`:''}<span class="tag">${e(p.id)}${(p.stock||1)>1?" · x"+p.stock:""}</span><span class="yr-tag">${e(p.anio||p.ymin)}</span><span class="br-tag">${e(p.marca_fabricante)}</span>${p.escala?`<span class="sc-tag">${e(p.escala)}</span>`:''}</div><div class="bd"><h3>${e(p.modelo)}</h3><p>${e(p.serie)}</p><p>🏭 ${e(p.fabricacion)} · ${e(p.marca_auto||'Diecast')}</p><p>⭐ ${e(p.estado)}</p><p class="v">💵 $${e(p.valor_clp)} CLP <span style="font-weight:400;color:var(--mut);font-size:.8rem">(Chile: $${e(p.venta_chile_clp)})</span></p></div></div>`).join('')||'<div class="empty-box"><h3>Sin resultados para ese filtro</h3><p>Prueba cambiando la marca, época, escala o término de búsqueda.</p></div>';
+}
+function ver(id){const p=D.find(x=>x.id==id);if(!p)return;document.getElementById('mi').innerHTML=p.imgs.map(s=>`<img src="${s}">`).join('');
+document.getElementById('md').innerHTML=`<h2>${e(p.modelo)}</h2><dl>${F.filter(f=>p[f[0]]).map(f=>`<dt>${f[1]}</dt><dd>${e(p[f[0]])}</dd>`).join('')}</dl>`;
+document.getElementById('m').style.display='flex';location.hash=id}
+function cerrar(){document.getElementById('m').style.display='none';history.replaceState(null,'',' ')}
+const qInput=document.getElementById('q');
+['input','keyup','change','search','compositionend'].forEach(ev=>qInput.addEventListener(ev,r));
+['fBrand','fYear','fScale','fPrice','fSort'].forEach(id=>{
+  document.getElementById(id).addEventListener('change',r);
+});
+document.addEventListener('keydown',k=>{if(k.key==='Escape')cerrar();});
+r();if(location.hash)ver(location.hash.slice(1));
+</script><div id="musica-credito" style="text-align:center;font-size:11px;opacity:.6;padding:8px 8px 70px">Música: "Rocket" de Kevin MacLeod (<a href="https://incompetech.com" style="color:inherit">incompetech.com</a>), licencia <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit">CC BY 4.0</a></div>
+<audio id="bgm" src="audio/musica.mp3" loop preload="auto"></audio>
+<button id="bgm-btn" aria-label="Música" title="Música" style="position:fixed;left:16px;bottom:16px;z-index:9999;width:44px;height:44px;border-radius:50%;border:2px solid #e63946;background:#1a1a1a;color:#e63946;font-size:20px;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.4);opacity:.9">🔇</button>
+<script>(function(){var a=document.getElementById('bgm'),b=document.getElementById('bgm-btn'),K='vitrina_musica_pausada';a.volume=0.35;
+function ui(){b.textContent=a.paused?'🔇':'🔊';}
+function go(){return a.play().then(ui).catch(function(){ui();});}
+function first(e){if(e&&e.target===b)return;rm();if(localStorage.getItem(K)!=='1'&&a.paused)go();}
+function rm(){['click','touchstart','keydown'].forEach(function(t){document.removeEventListener(t,first,true);});}
+b.addEventListener('click',function(){rm();if(a.paused){localStorage.removeItem(K);go();}else{a.pause();localStorage.setItem(K,'1');ui();}});
+a.addEventListener('play',ui);a.addEventListener('pause',ui);
+if(localStorage.getItem(K)!=='1'){a.play().then(ui).catch(function(){['click','touchstart','keydown'].forEach(function(t){document.addEventListener(t,first,true);});});}
+})();</script>
+<!-- calculadora-vitrina -->
+<style>#cv-btn{position:fixed;right:16px;bottom:88px;z-index:9998;width:52px;height:52px;border-radius:50%;border:2px solid #e63946;background:#1a1a1a;color:#e63946;font-size:24px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+#cv-btn b{position:absolute;top:-6px;right:-6px;background:#e11;color:#fff;font:700 12px/20px sans-serif;min-width:20px;height:20px;border-radius:10px;padding:0 4px}
+#cv-btn.cv-f{animation:cvf .4s}@keyframes cvf{50%{transform:scale(1.25)}}
+#cv-pan{position:fixed;right:16px;bottom:150px;z-index:10000;width:min(360px,calc(100vw - 32px));max-height:65vh;overflow:auto;background:#1a1a1a;color:#e63946;border:2px solid #e63946;border-radius:14px;box-shadow:0 8px 30px rgba(0,0,0,.55);font:14px/1.35 system-ui,sans-serif;display:none;padding:10px}
+#cv-pan.cv-o{display:block}#cv-pan .cv-h{font-weight:700;font-size:16px;display:flex;justify-content:space-between;margin-bottom:6px}
+#cv-pan [data-a]{cursor:pointer;user-select:none}#cv-pan .cv-r{border-top:1px solid rgba(128,128,128,.35);padding:6px 0}
+#cv-pan .cv-n{font-weight:600;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#cv-pan .cv-c{display:flex;align-items:center;gap:6px;margin-top:3px;flex-wrap:wrap}#cv-pan .cv-c span[data-a]{display:inline-block;min-width:22px;text-align:center;border:1px solid #e63946;border-radius:6px}
+#cv-pan input{width:90px;background:transparent;color:inherit;border:1px solid rgba(128,128,128,.6);border-radius:6px;padding:2px 4px}#cv-pan small{opacity:.7}
+#cv-pan .cv-s{text-align:right;font-weight:600}#cv-pan .cv-t{display:flex;justify-content:space-between;border-top:2px solid #e63946;margin-top:6px;padding-top:6px;font-size:16px}
+#cv-pan .cv-v{margin-top:8px;text-align:center;border:1px solid #e63946;border-radius:8px;padding:4px}#cv-pan .cv-e,#cv-pan .cv-note{opacity:.75;font-size:12px;margin-top:6px}
+.cv-add{position:absolute;right:6px;bottom:6px;z-index:5;background:#1a1a1a;color:#e63946;border:1px solid #e63946;border-radius:14px;padding:3px 9px;font:600 12px/1.3 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.35)}.cv-add:hover{filter:brightness(1.2)}</style>
+<script>(function(){var C={"card": "div.c", "name": "h3", "price": "p.v", "key": "autos"},K='calc_vitrina_'+C.key,S=[];try{S=JSON.parse(localStorage.getItem(K))||[]}catch(e){}
+function save(){localStorage.setItem(K,JSON.stringify(S))}
+function fmt(n){return '$'+Math.round(n).toLocaleString('es-CL')}
+function parse(t){t=t||'';var i=t.lastIndexOf('Chile');if(i>=0)t=t.slice(i);var m=t.match(/\d[\d.]*(?:,\d+)?/g)||[];var v=m.map(function(x){return parseInt(x.replace(/,\d+$/,'').replace(/\./g,''),10)}).filter(function(x){return !isNaN(x)}).slice(0,2);
+ if(!v.length)return{p:0,r:false};if(v.length==2&&v[1]>v[0])return{p:Math.round((v[0]+v[1])/2),r:true};return{p:v[0],r:false}}
+function nm(c){if(C.name[0]=='@')return c.getAttribute(C.name.slice(1))||'';var e=c.querySelector(C.name);return e?e.textContent.trim():''}
+function deco(){document.querySelectorAll(C.card).forEach(function(c){if(c.querySelector('.cv-add'))return;if(getComputedStyle(c).position=='static')c.style.position='relative';var b=document.createElement('span');b.className='cv-add';b.setAttribute('role','button');b.tabIndex=0;b.textContent='➕ Agregar';c.appendChild(b)})}
+function add(c){var n=nm(c),pe=c.querySelector(C.price),pr=parse(pe?pe.textContent:'');var id=c.getAttribute('data-id')||n;var it=S.find(function(x){return x.id==id});if(it)it.q++;else S.push({id:id,n:n,p:pr.p,r:pr.r,q:1});save();draw();flash()}
+var btn=document.createElement('button'),pan=document.createElement('div');btn.id='cv-btn';btn.title='Calculadora';pan.id='cv-pan';
+function flash(){btn.classList.remove('cv-f');void btn.offsetWidth;btn.classList.add('cv-f')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function draw(){var q=0,t=0;S.forEach(function(x){q+=x.q;t+=x.q*x.p});btn.innerHTML='🧮'+(q?'<b>'+q+'</b>':'');
+ pan.innerHTML='<div class="cv-h">🧮 Mi cuenta<span class="cv-x" data-a="close">✕</span></div>'+(S.length?'<div class="cv-l">'+S.map(function(x,i){return '<div class="cv-r"><div class="cv-n">'+esc(x.n)+'</div><div class="cv-c">$<input type="number" min="0" step="100" value="'+x.p+'" data-i="'+i+'" class="cv-p">'+(x.r?'<small title="Punto medio del rango de precio">≈ medio</small>':'')+' <span data-a="m" data-i="'+i+'">−</span><b>'+x.q+'</b><span data-a="p" data-i="'+i+'">+</span><span data-a="d" data-i="'+i+'" title="Quitar">🗑</span></div><div class="cv-s">'+fmt(x.p*x.q)+'</div></div>'}).join('')+'</div>':'<div class="cv-e">Toca “➕ Agregar” en una ficha para sumarla.</div>')+
+ '<div class="cv-t"><span>'+q+' ítem'+(q==1?'':'s')+'</span><b>'+fmt(t)+' CLP</b></div>'+(S.length?'<div class="cv-v" data-a="clr">Vaciar</div>':'')+'<div class="cv-note">Precios de referencia; “≈ medio” = punto medio del rango.</div>'}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.cv-add');if(a){e.preventDefault();e.stopPropagation();add(a.closest(C.card))}},true);
+document.addEventListener('keydown',function(e){var a=e.target.closest&&e.target.closest('.cv-add');if(a&&(e.key=='Enter'||e.key==' ')){e.preventDefault();e.stopPropagation();add(a.closest(C.card))}},true);
+pan.addEventListener('click',function(e){var a=e.target.getAttribute('data-a'),i=+e.target.getAttribute('data-i');if(!a)return;if(a=='close')pan.classList.remove('cv-o');if(a=='p')S[i].q++;if(a=='m'){S[i].q--;if(S[i].q<1)S.splice(i,1)}if(a=='d')S.splice(i,1);if(a=='clr'&&confirm('¿Vaciar la cuenta?'))S=[];save();draw()});
+pan.addEventListener('change',function(e){if(e.target.classList.contains('cv-p')){S[+e.target.dataset.i].p=Math.max(0,+e.target.value||0);S[+e.target.dataset.i].r=false;save();draw()}});
+btn.addEventListener('click',function(){pan.classList.toggle('cv-o')});
+function init(){document.body.appendChild(btn);document.body.appendChild(pan);draw();deco();new MutationObserver(function(){clearTimeout(init.t);init.t=setTimeout(deco,60)}).observe(document.body,{childList:true,subtree:true})}
+if(document.body)init();else document.addEventListener('DOMContentLoaded',init)})();</script>
+<!-- /calculadora-vitrina -->
+</body></html>
